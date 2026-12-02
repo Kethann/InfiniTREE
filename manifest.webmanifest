@@ -1,0 +1,9 @@
+{
+  "name": "InfiniTREE",
+  "short_name": "InfiniTREE",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4f3ed",
+  "theme_color": "#214f3e",
+  "icons": []
+}

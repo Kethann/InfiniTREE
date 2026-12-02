@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 390" fill="none">
+<defs>
+<linearGradient id="ground" x1="180" y1="284" x2="180" y2="375" gradientUnits="userSpaceOnUse"><stop stop-color="#a5b996"/><stop offset="1" stop-color="#6d8a63"/></linearGradient>
+<linearGradient id="bark" x1="158" y1="220" x2="198" y2="340" gradientUnits="userSpaceOnUse"><stop stop-color="#a47a51"/><stop offset="1" stop-color="#5e4834"/></linearGradient>
+<radialGradient id="leaves" cx="0" cy="0" r="1" gradientTransform="translate(124 70) rotate(55) scale(227 180)" gradientUnits="userSpaceOnUse"><stop stop-color="#b7d95c"/><stop offset=".45" stop-color="#7ab845"/><stop offset="1" stop-color="#388343"/></radialGradient>
+</defs>
+<ellipse cx="186" cy="352" rx="151" ry="29" fill="#1b3929" opacity=".1"/>
+<path d="M22 325c0-37 316-42 316 0v12c0 57-316 57-316 0z" fill="#627054"/>
+<ellipse cx="180" cy="325" rx="158" ry="42" fill="url(#ground)"/>
+<ellipse cx="186" cy="327" rx="77" ry="15" fill="#476340" opacity=".28"/>
+<path d="M157 334c15-34 16-71 10-110l-35-36 13-10 31 28 3-65h15l4 68 36-39 10 12-44 56c-4 39 0 67 18 96l-25-9-14 7z" fill="url(#bark)"/>
+<path d="M181 317c9-48 0-81 7-114" stroke="#c49a6b" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+<path d="M69 196c-45-17-34-75 0-88-7-40 32-70 66-62 21-43 93-37 113 3 42-8 76 28 65 68 37 32 20 78-13 86-2 38-46 57-80 39-28 22-66 17-83-3-40 13-76-5-68-43z" fill="#2d713b" stroke="#285c35" stroke-width="3"/>
+<path d="M62 182c-33-26-22-65 13-78-7-36 26-60 61-52 22-40 82-34 103 2 43-12 77 25 61 64 32 29 14 67-17 73-6 29-47 45-73 28-28 25-65 11-75-6-36 20-69-1-73-31z" fill="url(#leaves)"/>
+<path d="M77 105c13-21 36-25 53-17M143 59c28-20 57-13 71 5M249 79c20 4 31 19 30 32M93 159c16-15 36-18 53-7M170 103c20-14 43-10 57 9" stroke="#b1c394" stroke-width="15" stroke-linecap="round" opacity=".25"/>
+<path d="M59 324l-4-13m4 13 5-10m224 12 6-15m-6 15-4-10" stroke="#477149" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="113" cy="341" rx="8" ry="3" fill="#bdc5a0"/><ellipse cx="270" cy="331" rx="6" ry="3" fill="#d0ceae"/>
+</svg>

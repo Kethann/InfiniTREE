@@ -1,0 +1,36 @@
+.relationship-map { min-width:0; }
+#relationshipMapDialog .dialog-card>.close { position:sticky; top:0; right:auto; float:right; margin:0 0 8px 12px; z-index:3; background:var(--paper); border-radius:10px; box-shadow:0 2px 8px #263e3320; }
+.map-role-badges { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.map-role-badges span { border:1px solid #9eb7a4; background:#eaf1e4; padding:7px 10px; border-radius:20px; font-size:12px; }
+.map-person.map-multiple-roles { box-shadow:inset 0 -4px #8353a5; }
+.map-path-family { display:block; color:var(--muted); font-size:12px; margin:4px 0; }
+.map-connection-note,.relationship-description { white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; line-height:1.6; }
+.map-connection-note { background:var(--paper); border-radius:8px; padding:10px; margin:8px 0; }
+.map-rules { margin:16px 0; font-size:12px; color:var(--muted); }.map-rules summary { cursor:pointer; min-height:44px; padding:12px 0; }
+.map-proof .affinity,.map-proof .partnership { border-left-color:#8353a5; }
+.map-heading,.map-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; justify-content:space-between; }
+.map-heading h3 { margin:0 0 8px; overflow-wrap:anywhere; }
+.map-heading>div { min-width:0; }
+.map-search-label { display:block; margin:12px 0; }
+.map-search { width:100%; min-height:44px; padding:10px; border:1px solid var(--border); border-radius:10px; }
+.map-search-results { display:grid; gap:6px; max-height:240px; overflow:auto; }
+.map-search-results button { white-space:normal; text-align:left; overflow-wrap:anywhere; }
+.map-legend { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:11px; margin:12px 0; }
+.map-legend span:first-child { color:#14766e; }.map-legend span:nth-child(2) { color:#8353a5; }.map-legend span:last-child { color:#9a681d; }
+.map-viewport { --map-max-height:420px; overflow:auto; height:var(--map-max-height); max-width:100%; border:1px solid var(--border); border-radius:14px; background:#edf2e8; overscroll-behavior:contain; }
+.map-size { position:relative; overflow:hidden; }.map-world { position:absolute; transform-origin:0 0; }.map-world>svg { position:absolute; inset:0; pointer-events:none; overflow:visible; }
+.map-person.circle-person { position:absolute; width:156px; height:112px; padding:10px; margin:0; display:flex; flex-direction:column; justify-content:center; align-items:stretch; text-align:left; gap:4px; border:1px solid #9db7a5; background:#fffef8; border-radius:12px; }
+.map-person strong,.map-person small,.map-person span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.map-person strong { font-size:13px; }.map-person small { font-size:11px; color:#235d4c; }.map-person span,.map-person em { font-size:10px; font-style:normal; }
+.map-person strong,.map-person small { white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; overflow-wrap:anywhere; }
+.map-person strong { -webkit-line-clamp:2; line-height:16px; }
+.map-person small { -webkit-line-clamp:3; line-height:15px; }
+.map-person.map-focus { border:3px solid #315e48; background:#deebd6; }
+.map-wire { fill:none; stroke:#9a681d; stroke-width:2; stroke-dasharray:5 5; }.map-wire.parent { stroke:#14766e; stroke-dasharray:none; }.map-wire.partner { stroke:#8353a5; stroke-dasharray:none; }
+.map-actions { justify-content:center; margin:10px 0; }.map-actions button { min-height:44px; }
+.map-relative-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:8px; max-height:260px; overflow:auto; }
+.map-relative-list>div { display:grid; gap:5px; padding:12px; border:1px solid var(--border); border-radius:10px; overflow-wrap:anywhere; }.map-relative-list span { font-size:12px; }
+.map-proof { padding:16px 0; overflow-wrap:anywhere; }.map-proof article { border-left:3px solid #14766e; padding:8px 14px; margin:8px 0; background:#f0f5e9; }.map-proof ol { padding-left:22px; }.map-proof li { margin:8px 0; }
+.map-families { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr)); gap:14px; }.map-family { display:grid; justify-items:center; gap:8px; border:1px solid var(--border); background:#edf3e5; padding:18px; border-radius:18px; overflow-wrap:anywhere; min-width:0; }.map-family img { width:100px; height:110px; }.map-family strong { max-width:100%; }.map-family-connection { display:grid; gap:8px; padding:12px; border-left:3px dashed #9a681d; overflow-wrap:anywhere; }.map-family-connection span { font-size:12px; }
+#relationshipMapDialog { width:min(1100px,96vw); max-width:96vw; }#relationshipMapDialog .dialog-card { max-width:none; }#relationshipMapDialog .map-viewport { --map-max-height:440px; }
+@media(max-width:600px) { .map-viewport,#relationshipMapDialog .map-viewport { --map-max-height:340px; }.map-heading .event-actions { width:100%; } }

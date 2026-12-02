@@ -1,0 +1,10 @@
+.preview-*/
+preview-*.png
+node_modules/
+.data/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+npm-debug.log*

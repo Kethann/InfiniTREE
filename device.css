@@ -1,0 +1,43 @@
+:root {
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body { padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left); }
+dialog {
+  inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  margin:auto;
+  max-width:calc(100vw - 24px - var(--safe-left) - var(--safe-right));
+  max-height:calc(100vh - 24px - var(--safe-top) - var(--safe-bottom));
+  max-height:calc(100dvh - 24px - var(--safe-top) - var(--safe-bottom));
+  overflow:auto;
+  overscroll-behavior:contain;
+  scroll-padding-block:56px 16px;
+}
+.dialog-card>.close {
+  position:sticky;
+  top:0;
+  right:auto;
+  float:right;
+  margin:-12px -8px 4px 8px;
+  z-index:3;
+  background:var(--paper);
+  border-radius:10px;
+}
+#personPhotoDialog { width:min(440px,calc(100% - 24px)); }
+.toast { bottom:calc(20px + var(--safe-bottom)); max-width:calc(100% - 32px - var(--safe-left) - var(--safe-right)); }
+.skip-link { top:calc(12px + var(--safe-top)); left:calc(16px + var(--safe-left)); }
+.picker-options { max-height:min(52vh,430px); max-height:min(52dvh,430px); }
+@media(pointer:coarse),(max-width:600px) {
+  :is(body,.dialog-card,.circle-host,.composer) :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]) { font-size:16px; }
+  .dialog-card .check,.circle-host label:has(input[type=checkbox]),.circle-host label:has(input[type=radio]) { min-height:44px; }
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .garden { height:clamp(300px,82vh,420px); height:clamp(300px,82svh,420px); }
+  .dialog-card { padding:20px; }
+  .photo-preview { width:128px; height:128px; }
+  .picker-options { max-height:44vh; max-height:44dvh; }
+}

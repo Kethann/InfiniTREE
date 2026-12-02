@@ -1,0 +1,25 @@
+{
+  "name": "infinitree",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check person-photos.js && node --check relationship-diagram.js && node --check relationship-reader.js && node --check family-history.js && node --check event-schema.js && node --check event-invitations.js && node --check model.js && node --check landscape.js && node --check relationship-language.js && node --check relationship-map.js && node --check relationship-network.mjs && node --check garden-storage.js && node --check garden-app.js && node --check family-circle.js && node --check tree-sharing.mjs && node --check circle-storage.mjs && node --check circle-api.mjs && node --check server.mjs && node --check sw.js",
+    "verify:photos": "node scripts/verify-photos.mjs",
+    "verify:history": "node scripts/verify-history.mjs",
+    "verify:map-camera": "node scripts/verify-map-camera.mjs",
+    "verify:language": "node scripts/verify-language.mjs",
+    "verify:spouse-perspective": "node scripts/verify-spouse-perspective.mjs",
+    "verify:multiple-relations": "node scripts/verify-multiple-relations.mjs",
+    "verify:network": "node scripts/verify-network.mjs",
+    "verify:tree-sharing": "node scripts/verify-tree-sharing.mjs",
+    "verify:landscape": "node scripts/verify-landscape.mjs",
+    "verify:storage": "node scripts/verify-storage.mjs",
+    "verify:circles": "node scripts/verify-circle.mjs",
+    "verify:neighborhood": "node scripts/verify-neighborhood.mjs",
+    "verify:relationships": "node scripts/verify-relationships.mjs",
+    "verify:timeline": "node scripts/verify-timeline.mjs",
+    "verify:invitations": "node scripts/verify-invitations.mjs",
+    "preview": "node scripts/preview.mjs"
+  }
+}

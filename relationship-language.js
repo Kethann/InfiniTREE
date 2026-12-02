@@ -94,7 +94,24 @@
     return '<fieldset class="kinship-term-choices"><legend>Relationship words · optional</legend>'+[['neutral','Not specified'],['feminine','Mother / Daughter / Wife'],['masculine','Father / Son / Husband']].map(([id,name])=>'<label><input type="radio" name="kinshipTerms" value="'+id+'"'+(value===id ? ' checked' : '')+'>'+name+'</label>').join('')+'<p class="hint">Uses Amma / Kuthuru / Bharya or Nanna / Koduku / Bhartha in Telugu. Choose with their permission; names alone never decide these words.</p></fieldset>';
   }
   function translate(records,graph) {
-    const translated = new Map([...records].map(([id,entries])=>[id,entries.map(record=>({...record,label:label(record,graph)}))]));
+    const links = new Map((graph.links || []).map(link=>[link.id,link]));
+    const equivalentLineage = (record,entries) => {
+      if (record.category!=='affinity' || record.uncertain || record.path.length<3) return record;
+      const path = [...record.path], route = record.links.map(id=>links.get(id));
+      if (route.some(link=>!link)) return record;
+      const sameKind = (first,second)=>(first.kind || 'unspecified')===(second.kind || 'unspecified') && first.kind!=='unknown';
+      if (route[0].type==='partner' && route[1].type==='parent' && route[1].from===path[1]) {
+        const direct = (graph.links || []).find(link=>link.type==='parent' && link.from===path[0] && link.to===path[2] && sameKind(link,route[1]));
+        if (direct) { path.splice(1,1); route.splice(0,2,direct); }
+      }
+      const last = route.length-1;
+      if (last>0 && route[last].type==='partner' && route[last-1].type==='parent' && route[last-1].to===path[last-1]) {
+        const direct = (graph.links || []).find(link=>link.type==='parent' && link.from===path.at(-1) && link.to===path.at(-3) && sameKind(link,route[last-1]));
+        if (direct) { path.splice(path.length-2,1); route.splice(last-1,2,direct); }
+      }
+      return entries.find(entry=>entry.category==='lineage' && !entry.uncertain && entry.path.length===path.length && entry.path.every((id,index)=>id===path[index]) && entry.links.every((id,index)=>id===route[index]?.id)) || record;
+    };
+    const translated = new Map([...records].map(([id,entries])=>[id,entries.map(record=>({...record,label:label(equivalentLineage(record,entries),graph)}))]));
     translated.limits=records.limits;
     return translated;
   }
@@ -108,6 +125,7 @@
   }
   function select(language) {
     if (!languages.some(entry=>entry.id===language)) return;
+    if (language===current) return;
     current=language;
     let saved=true;
     try { localStorage.setItem(key,current); } catch { saved=false; }

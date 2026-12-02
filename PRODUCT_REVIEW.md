@@ -6,6 +6,8 @@ A family-only connection and memory app, not a public social feed. The illustrat
 
 ## Implemented In This Refinement
 
+- Fixed profile saving unexpectedly switching the map into Add relatives mode. New relatives return to browsing, so the next person tap changes viewpoint. Added an accessible local relationship-word setup beside the visible English/Telugu controls, including explicit marriage confirmation and Cancel/Save. Equivalent co-parent relationship names are grouped without removing evidence or genuine multiple relationships. Added physical mouse/touch regression coverage rather than relying only on scripted button activation.
+
 - Navigation stability: person selection, resize and section return preserve the garden camera instead of triggering Fit. Active navigation selections are no-ops; manual zoom survives relationship-map viewpoint changes. Wheel/pinch gestures stop at the family zoom floor before a fresh gesture can return to trees, and drag-release clicks/remaining transition touches cannot activate a different person. Added four-width camera and gesture regression tests.
 
 - Recorded marriages now show reciprocal Husband/Wife and immediate in-law labels using saved relationship words, with Telugu-in-Latin equivalents. Added explicit marriage and optional co-parent recording to local relative creation. New Aries/wife/child regression fixtures cover reader, diagram and map viewpoints across family boundaries, English/Telugu, four widths, Undo, and safeguards against guessing marriage, parenthood or terminology. Existing family records are unchanged.

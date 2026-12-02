@@ -30,7 +30,7 @@ export async function verifyLanguageUI({evaluate,viewport,capture,pause}) {
     assert.equal(await evaluate(`document.querySelector('#localRelationshipMap .relationship-language-switch>span').textContent`),'Relationship names');
     await capture('telugu-relationships');
     await evaluate(`RelationshipLanguage.select('en')`);
-    assert.equal(await evaluate(`document.querySelector('.map-person[data-value="p1"] small').textContent`),'Mother / Parent’s partner');
+    assert.equal(await evaluate(`document.querySelector('.map-person[data-value="p1"] small').textContent`),'Mother');
     await evaluate(`RelationshipLanguage.select('te-Latn'); location.reload()`); await pause(700);
     assert.equal(await evaluate(`document.querySelector('#relationshipLanguageButton').textContent`),'TE');
     assert.equal(await evaluate(`localStorage.getItem('infinitree-garden-v1')`),before);

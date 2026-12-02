@@ -46,7 +46,7 @@ export async function verifyPerspectiveUI({evaluate,viewport,capture,pause}) {
     await evaluate(`document.querySelector('#garden').scrollIntoView({block:'center'})`);await capture('perspective-telugu');
     await click('.person-card[data-value="mother"]');
     assert(await evaluate(`document.querySelector('.kinship-focus').dataset.value==='mother' && document.querySelector('.person-card[data-value="focus"] .relationship-badge').textContent.includes('Koduku (Son)') && !document.querySelector('dialog[open]')`),'A click reverses viewpoint without opening a profile');
-    await click('#relationshipTools [data-relationship-choice="en"]');
+    await click('#mapReadingControls [data-relationship-choice="en"]');
     assert(await evaluate(`document.querySelector('.person-card[data-value="focus"] .relationship-badge').textContent.includes('Son') && !document.querySelector('.person-card[data-value="focus"] .relationship-badge').textContent.includes('Koduku')`));
     await click('[data-action="relationship-map"]');
     await click('[data-map-action="focus"][data-value="focus"]');

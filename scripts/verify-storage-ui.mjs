@@ -5,6 +5,8 @@ export async function verifyStorageUI({evaluate,send,pause,viewport,capture,url}
   let targetId;
   let socket;
   try {
+    await evaluate(`localStorage.setItem('infinitree-garden-v1',JSON.stringify(GardenData.validate(GardenData.sample())));location.reload()`);
+    await pause(1200);
     const controls = await evaluate(`(async () => {
       const key = 'infinitree-garden-v1';
       const original = localStorage.getItem(key);

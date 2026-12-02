@@ -101,7 +101,7 @@ export async function verifyRelationshipsUI({evaluate,viewport,capture,pause}) {
     assert.equal(await evaluate(`localStorage.getItem('infinitree-garden-v1')`),before,'Undo restores the original relationships');
     console.log('Relationship UI',checks,usability,'and diagram/list checks at five responsive widths passed');
   } finally {
-    await evaluate(`localStorage.setItem('infinitree-garden-v1',${JSON.stringify(original)}); location.reload()`);
+    await evaluate(`localStorage.${original===null ? "removeItem('infinitree-garden-v1')" : "setItem('infinitree-garden-v1',"+JSON.stringify(original)+")"}; location.reload()`);
     await pause(700);
   }
 }

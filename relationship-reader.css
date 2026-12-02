@@ -91,6 +91,27 @@
 .reader-footnote,.reader-empty { font-size:12px; line-height:1.7; color:var(--muted); margin:16px 0 0; }
 .reader-tools> :not(.family-view-bar) { display:none; }
 .reader-tools .family-view-bar { margin:0; padding:0; border:0; }
+.reader-language-tools,.map-reading-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }
+.reader-language-tools { margin-bottom:12px; }
+.reader-language-tools .relationship-language-switch,.map-reading-tools .relationship-language-switch { margin:0; flex:1 1 auto; }
+.reader-language-tools>.text-button,.map-reading-tools>.text-button { min-height:44px; }
+.map-reading-tools { padding:4px 0; margin-bottom:8px; }
+#mapReadingControls[hidden] { display:none; }
+.relationship-word-list { display:grid; gap:12px; }
+.relationship-word-row { margin:0; padding:12px; border:1px solid var(--border); border-radius:12px; min-width:0; }
+.relationship-word-row legend { padding:0 6px; font-size:14px; font-weight:650; overflow-wrap:anywhere; }
+.relationship-word-row>div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.relationship-word-row label { display:flex; align-items:center; gap:6px; min-height:44px; padding:8px; border:1px solid var(--border); border-radius:8px; font-size:12px; cursor:pointer; }
+.relationship-word-row label:has(input:checked) { background:#e8eee3; border-color:var(--green); }
+.relationship-word-row input { flex:0 0 auto; width:16px; height:16px; margin:0; }
+.relationship-marriages { margin-top:16px; }
+.relationship-marriages summary { cursor:pointer; min-height:44px; padding:12px 0; font-weight:600; }
+.relationship-marriages label { margin-bottom:12px; }
+@media(max-width:480px) {
+  .reader-language-tools,.map-reading-tools { gap:4px; }
+  .relationship-language-switch>span { flex-basis:100%; }
+  .relationship-word-row>div { grid-template-columns:1fr; }
+}
 .circle-tree-records>summary { cursor:pointer; min-height:48px; padding:14px 0; color:var(--green); font-weight:600; }
 .circle-tree-records .community-card:first-of-type { margin-top:12px; }
 .simple .reader-person h3 { font-size:20px; }

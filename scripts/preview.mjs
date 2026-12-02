@@ -30,6 +30,7 @@ import { verifyNavigationStabilityUI } from './verify-navigation-stability-ui.mj
 import { verifyDeviceUI } from './verify-device-ui.mjs';
 import { verifyFamilyDetailsUI } from './verify-family-details-ui.mjs';
 import { verifyPhotoUI } from './verify-photo-ui.mjs';
+import { verifyInteractionUI } from './verify-interaction-ui.mjs';
 
 const tabs = await fetch('http://127.0.0.1:9223/json').then(response => response.json());
 const tab = tabs.find(entry => entry.type === 'page');
@@ -94,8 +95,8 @@ try {
     const stored = () => JSON.parse(localStorage.getItem('infinitree-garden-v1'));
     const results = {};
     const check = (name,condition) => { results[name] = !!condition; if (!condition) throw new Error('Failed: ' + name); };
-    click('.orchard-tree');
-    check('enterFamily',$('.person-card') && document.querySelectorAll('.person-card').length === 5);
+    click('.family-entry');
+    check('enterFamily',$('.reader-heading') && document.querySelectorAll('.reader-person').length === 4);
     click('[data-reader-action="profile"]');
     check('profile',$('#profileDialog').open);
     click('#profileClose');
@@ -276,6 +277,7 @@ try {
     if (!offline) throw new Error('Offline reload failed');
     console.log('Offline reload: passed');
   } finally { await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1}); }
+  await verifyInteractionUI({evaluate,viewport,capture,pause,send});
   await verifyMapBoundsUI({evaluate,viewport,capture,pause,send});
   await verifyMapNavigationUI({evaluate,viewport,capture,pause,send});
   await verifyOptionsUI({evaluate,viewport,capture,pause,send});

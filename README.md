@@ -259,6 +259,10 @@ The preview script requires the local server and a **dedicated, disposable headl
 
 ### Navigation stability
 
+Saving profile details stays in the current browsing mode. Adding a relative returns to that person's relationships instead of leaving clicks in Add relatives mode. **Relationship words**, beside the English/Telugu controls, lets you review the visible family's saved word choices together. Changes require Save; Cancel leaves records untouched. The optional Marriage records section lets you explicitly confirm an existing partnership as married. Missing word choices stay neutral, and a partnership alone never becomes husband or wife automatically. This setup changes local records only, not shared-circle records or permissions.
+
+Ordinary co-parent routes use one relationship name: a recorded mother is not also labelled “parent's spouse,” and a recorded son is not also labelled “spouse's child.” All evidence paths remain available. Different parent types and genuine multiple relationships, such as spouse and cousin, remain distinct. The regression suite uses real mouse clicks and touch taps for person selection, visible language switches, word setup, profile saves, relative creation, cancellation and Undo at four widths.
+
 Selecting a person in the garden diagram keeps the current zoom and anchors that person in the viewport where bounds allow. Resizing and returning from another section preserve the camera instead of fitting everyone again. Clicking an already active section/view/person does not rebuild or reset the map. The relationship-map dialog also retains manual zoom when switching people or resizing.
 
 A continuous wheel/pinch zoom-out gesture that starts above the family’s minimum zoom stops at Fit. Start a fresh zoom-out gesture at that minimum to return to the trees; the explicit zoom-out button and Back action remain available. Gesture transitions block leftover touch movement, and delayed clicks after dragging do not select another person. Camera bounds still prevent empty-space overscroll; Fit and Center remain explicit actions. The regression suite checks these behaviors with disposable records at four widths.

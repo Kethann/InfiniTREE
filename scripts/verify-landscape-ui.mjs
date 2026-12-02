@@ -24,9 +24,11 @@ export async function verifyLandscapeUI({evaluate,viewport,capture,pause}) {
     })()`;
     for (const width of [1440,390,320]) {
       await viewport(width,1000);
+      await evaluate(`document.querySelector('#resetView').click()`);
       assert.equal(await evaluate(anchored),true,'Roots anchored at '+width);
       assert.equal(await evaluate(`getComputedStyle(document.querySelector('#garden')).backgroundImage==='none' && document.querySelectorAll('.terrain-plot').length===2`),true);
       await evaluate(`document.querySelector('#zoomIn').click()`);
+      assert.equal(await evaluate(`document.querySelector('#garden').dataset.mapLevel`),'trees','Terrain check stays below the tree-entry zoom threshold');
       assert.equal(await evaluate(anchored),true,'Ground zooms with trees');
       await evaluate(`document.querySelector('#garden').focus(); document.querySelector('#garden').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true})); document.querySelector('#garden').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));`);
       assert.equal(await evaluate(anchored),true,'Ground pans with trees');

@@ -191,6 +191,7 @@
     const anchor = people(personId);
     if (!anchor) return;
     const editing = relation === 'edit';
+    const camera = !$('#garden').hidden ? captureMapCamera() : null;
     const original = editing ? anchor : {};
     const sharedParents = state.links.filter(link => link.type === 'parent' && link.to === personId).map(link => people(link.from));
     const partners = state.links.filter(link => link.type === 'partner' && [link.from,link.to].includes(personId)).map(link => people(link.from === personId ? link.to : link.from));
@@ -253,14 +254,40 @@
             }
           }
         }, editing ? 'Person details updated.' : 'Relative added. You can undo this change.');
-        if (preserveView) return;
+        if (editing || preserveView) { if (camera) restoreMapCamera(camera); return; }
         familyId = people(newId).treeId;
-        selected = [newId];
-        mode = 'grow';
+        relationshipFocus = newId; relationshipTarget = null; relationshipFilter = 'all';
+        selected = [];
+        mode = 'walk';
         render(); focusPerson(newId);
       }, editing ? 'Save changes' : 'Add relative');
     const otherParent = $('#editorForm [name="otherParent"]');
     if (otherParent) otherParent.addEventListener('change',()=>{ $('#otherParentKindField').hidden = !otherParent.value; });
+  }
+  function relationshipWordsEditor() {
+    const relevant = new Set([relationshipFocus,...relationships.keys()]);
+    const entries = state.people.filter(person => !person.unknown && (!familyId || person.treeId === familyId || relevant.has(person.id)));
+    if (!entries.length) return;
+    const ids = new Set(entries.map(person => person.id));
+    const unions = state.links.filter(link => link.type === 'partner' && ids.has(link.from) && ids.has(link.to));
+    const camera = !$('#garden').hidden ? captureMapCamera() : null;
+    const fields = '<div class="relationship-word-list">' + entries.map((person,index) => '<fieldset class="relationship-word-row"><legend>' + escape(person.name) + '</legend><div>' + [['neutral','Not specified'],['feminine','Amma / Kuthuru'],['masculine','Nanna / Koduku']].map(([value,label]) => '<label><input type="radio" name="words-' + index + '" value="' + value + '"' + ((person.kinshipTerms || 'neutral') === value ? ' checked' : '') + '><span>' + label + '</span></label>').join('') + '</div></fieldset>').join('') + '</div>' +
+      (unions.length ? '<details class="relationship-marriages"><summary>Marriage records</summary><p class="hint">Choose Married only when confirmed. A partnership alone does not mean husband or wife.</p>' + unions.map((link,index) => select('union-' + index,escape(people(link.from).name + ' & ' + people(link.to).name),[{id:'partner',name:'Partnership · marriage not recorded'},{id:'married',name:'Married'}],link.union || 'partner')).join('') + '</details>' : '');
+    openEditor('Relationship words','Choose each person’s words with their permission. Amma / Kuthuru uses mother, daughter and wife; Nanna / Koduku uses father, son and husband. This does not change family connections.',fields,form => {
+      commit(next => {
+        entries.forEach((person,index) => {
+          const value = form.get('words-' + index);
+          if (!['neutral','feminine','masculine'].includes(value)) throw new Error('Choose valid relationship words.');
+          if (value !== (person.kinshipTerms || 'neutral')) next.people.find(entry => entry.id === person.id).kinshipTerms = value;
+        });
+        unions.forEach((link,index) => {
+          const value = form.get('union-' + index);
+          if (!['partner','married'].includes(value)) throw new Error('Choose a valid marriage record.');
+          if (value !== (link.union || 'partner')) next.links.find(entry => entry.id === link.id).union = value;
+        });
+      },'Relationship names updated.');
+      if (camera) restoreMapCamera(camera);
+    },'Save relationship words');
   }
   function linkEditor() {
     if (selected.length !== 2) return;
@@ -425,6 +452,10 @@
     const reader = $('#relationshipReader');
     const readView = !!familyId && familyView === 'read' && mode === 'walk' && gardenView !== 'timeline';
     reader.hidden = !readView;
+    const mapControls = $('#mapReadingControls');
+    mapControls.hidden = readView || !!familyId && familyView === 'list' && mode === 'walk';
+    mapControls.innerHTML = window.RelationshipLanguage.controls() + action('relationship-words','Relationship words','','text-button');
+    mapControls.querySelector('[data-action="relationship-words"]').disabled = !state.people.some(person=>!person.unknown);
     if (!readView) { reader.relationshipReader?.dispose(); reader.replaceChildren(); }
     const timeline = gardenView === 'timeline';
     $('#sceneLabel').hidden = timeline || !relationshipFocus;
@@ -511,7 +542,7 @@
     const count = role => [...relationships.values()].filter(records => role === 'all' || records.some(record => record.role === role)).length;
     const listView = familyView === 'list' && mode === 'walk';
     tools.innerHTML = '<div class="family-view-bar"><div class="family-view-switch" role="group" aria-label="Family view">' + ['read','tree','list'].map(value => '<button data-action="family-view" data-value="' + value + '" aria-pressed="' + ((readView ? 'read' : listView ? 'list' : 'tree') === value) + '">' + (value === 'read' ? 'Relatives' : value === 'tree' ? 'Diagram' : 'People') + '</button>').join('') + '</div>' + action('open-tree','All families','','text-button') + '</div><div class="relationship-controls"><label for="relationshipFocus">Whose relationships?<select id="relationshipFocus"><option value="">Choose a person</option>' + options(members(familyId), relationshipFocus) + '</select></label>' + (relationshipFocus ? action('clear-relatives','Clear focus') : '') + '</div>' +
-      window.RelationshipLanguage.controls() + (relationshipFocus ? '<p class="focus-caption">Relationships to <strong>' + escape(people(relationshipFocus).name) + '</strong>.</p><div class="relationship-filters" role="group" aria-label="Highlight relatives">' + filters.map(([role,label]) => '<button type="button" data-action="filter-relatives" data-value="' + role + '" aria-pressed="' + (relationshipFilter === role) + '">' + label + '<span>' + count(role) + '</span></button>').join('') + '</div><label class="mobile-relationship-filter" for="relationshipType">Show relatives<select id="relationshipType">' + options(filters.map(([role,label]) => ({id:role,name:label + ' (' + count(role) + ')'})),relationshipFilter) + '</select></label><div class="focus-actions">' + action('profile','Person details',relationshipFocus) + action('center-focus','Find in diagram',relationshipFocus) + '</div>' : '<p class="hint">Pick someone to see how everyone connects.</p>');
+      (listView ? window.RelationshipLanguage.controls() + action('relationship-words','Relationship words','','text-button') : '') + (relationshipFocus ? '<p class="focus-caption">Relationships to <strong>' + escape(people(relationshipFocus).name) + '</strong>.</p><div class="relationship-filters" role="group" aria-label="Highlight relatives">' + filters.map(([role,label]) => '<button type="button" data-action="filter-relatives" data-value="' + role + '" aria-pressed="' + (relationshipFilter === role) + '">' + label + '<span>' + count(role) + '</span></button>').join('') + '</div><label class="mobile-relationship-filter" for="relationshipType">Show relatives<select id="relationshipType">' + options(filters.map(([role,label]) => ({id:role,name:label + ' (' + count(role) + ')'})),relationshipFilter) + '</select></label><div class="focus-actions">' + action('profile','Person details',relationshipFocus) + action('center-focus','Find in diagram',relationshipFocus) + '</div>' : '<p class="hint">Pick someone to see how everyone connects.</p>');
     $('#relationshipFocus').onchange = event => {
       if (event.target.value) exploreRelatives(event.target.value);
       else { relationshipFocus = null; relationshipTarget = null; render(); }
@@ -523,7 +554,7 @@
     renderPeopleList();
     if (readView) {
       details.replaceChildren();
-      window.RelationshipReader.mount($('#relationshipReader'),state,relationshipFocus || members(familyId)[0]?.id,{scopeFamilyId:familyId,searchable:false,onFocus:readRelationshipsOf,onProfile:showProfile,onPhoto:openPersonPhoto,onEditTerms:personId=>personEditor(personId,'edit',true)});
+      window.RelationshipReader.mount($('#relationshipReader'),state,relationshipFocus || members(familyId)[0]?.id,{scopeFamilyId:familyId,searchable:false,onFocus:readRelationshipsOf,onProfile:showProfile,onPhoto:openPersonPhoto,onWords:relationshipWordsEditor,onEditTerms:personId=>personEditor(personId,'edit',true)});
       return;
     }
     if (!relationshipFocus) return;
@@ -1070,6 +1101,8 @@
     return true;
   }
   function applyView() {
+    $('#gardenViewport').scrollLeft = 0;
+    $('#gardenViewport').scrollTop = 0;
     const viewport={width:$('#gardenViewport').clientWidth,height:$('#gardenViewport').clientHeight};
     if (viewport.width && viewport.height) { view=window.RelationshipDiagram.constrain(view,worldBounds,viewport); lastViewport=viewport; }
     $('#treeCanvas').style.transform = 'translate(' + view.x + 'px,' + view.y + 'px) scale(' + view.scale + ')';
@@ -1363,6 +1396,7 @@
         case 'explain-relative': explainRelative(value); break;
         case 'trace-relative': explainRelative(value); break;
         case 'edit-person': personEditor(value); break;
+        case 'relationship-words': relationshipWordsEditor(); break;
         case 'person-photo': openPersonPhoto(value); break;
         case 'relative': { const separator = value.indexOf(':'); personEditor(value.slice(separator + 1),value.slice(0,separator)); break; }
         case 'link-editor': linkEditor(); break;
@@ -1584,7 +1618,12 @@
     $$('dialog[open]').forEach(dialog => dialog.close());
     section = 'circle'; render();
   });
-  window.addEventListener('relationship-language-change',()=>{ if (section==='garden') renderGarden(); });
+  window.addEventListener('relationship-language-change',()=>{
+    if (section!=='garden') return;
+    const camera = !$('#garden').hidden ? captureMapCamera(relationshipFocus) : null;
+    renderGarden();
+    if (camera) restoreMapCamera(camera);
+  });
   render(); fitView();
   if (loadError) { $('#saveStatus').textContent = 'Saved data needs recovery'; notify('Your saved data could not be read. It has not been changed. Open Settings to export a recovery copy.'); }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});

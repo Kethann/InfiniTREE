@@ -112,7 +112,8 @@
       root.querySelector('.reader-filter-options').open=filtersOpen;
     }
     root.onclick=event=>{
-      const target=event.target.closest('[data-reader-action]');
+      const card=event.target.closest('[data-reader-person]');
+      const target=event.target.closest('[data-reader-action]') || (card && !event.target.closest('button,a,input,select,textarea,details,[contenteditable]') ? card.querySelector('[data-reader-action="focus"]') : null);
       if (!target || !root.contains(target)) return;
       const action=target.dataset.readerAction,value=target.dataset.value;
       if (action==='focus' && person(value)) {

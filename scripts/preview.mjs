@@ -139,8 +139,8 @@ try {
     click('#undoButton');
     $('#searchInput').value = 'Kethan'; $('#searchInput').dispatchEvent(new Event('input'));
     check('searchResults',!$('#searchResults').hidden && $('#searchResults').textContent.includes('Kethan'));
-    click('#searchResults button'); check('searchOpensPerson',$('#profileDialog').open && $('#profileTitle').textContent === 'Kethan Reddy');
-    click('[data-action="edit-person"]'); fill('place','Preview city'); save();
+    click('#searchResults button'); check('searchOpensPerson',!$('#profileDialog').open && $('.reader-heading h2')?.textContent === 'Kethan Reddy');
+    click('.reader-focus-actions [data-reader-action="profile"]'); click('[data-action="edit-person"]'); fill('place','Preview city'); save();
     check('editDetails',stored().people.find(person => person.id === 'p5').place === 'Preview city');
     click('#undoButton');
     click('[data-section="updates"]'); $('#postText').value = 'A locally saved family memory'; $('#postForm').requestSubmit();

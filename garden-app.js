@@ -1154,8 +1154,12 @@
   function jumpPerson(personId) {
     const person = people(personId);
     if (!person) return;
-    if (!$('#relationshipReader').hidden) readRelationshipsOf(personId);
-    else { openFamily(person.treeId); selected = [personId]; renderSelection(); focusPerson(personId); showProfile(personId); }
+    if (!$('#garden').hidden && familyView === 'tree' && mode === 'walk') exploreRelatives(personId);
+    else {
+      $$('dialog[open]').forEach(dialog => dialog.close());
+      section = 'garden'; gardenView = 'garden'; mapJourney = null;
+      readRelationshipsOf(personId);
+    }
     $('#searchInput').value = ''; search('');
   }
   function search(query, showAll = false) {
@@ -1377,7 +1381,11 @@
           else if (mode === 'arrange') showProfile(value);
           else {
             selected = selected.includes(value) ? selected.filter(personId => personId !== value) : mode === 'connect' ? [...selected.slice(-1),value] : [value];
-            renderSelection();
+            if (mode === 'grow' && selected.length) {
+              const camera = captureMapCamera(value);
+              relationshipFocus = value; relationshipTarget = null; relationshipFilter = 'all';
+              renderGarden(); restoreMapCamera(camera);
+            } else renderSelection();
           }
           break;
         case 'relationship-map':

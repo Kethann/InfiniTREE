@@ -259,6 +259,8 @@ The preview script requires the local server and a **dedicated, disposable headl
 
 ### Navigation stability
 
+Select a person's name or relationship badge in the relatives view to read everyone from that person's point of view. Details and photo buttons keep their separate actions. Search results select the matched person directly, without opening a profile first; searching within a diagram keeps that diagram and its zoom. Selecting an anchor in Add relatives also updates the visible relationship labels.
+
 Saving profile details stays in the current browsing mode. Adding a relative returns to that person's relationships instead of leaving clicks in Add relatives mode. **Relationship words**, beside the English/Telugu controls, lets you review the visible family's saved word choices together. Changes require Save; Cancel leaves records untouched. The optional Marriage records section lets you explicitly confirm an existing partnership as married. Missing word choices stay neutral, and a partnership alone never becomes husband or wife automatically. This setup changes local records only, not shared-circle records or permissions.
 
 Ordinary co-parent routes use one relationship name: a recorded mother is not also labelled “parent's spouse,” and a recorded son is not also labelled “spouse's child.” All evidence paths remain available. Different parent types and genuine multiple relationships, such as spouse and cousin, remain distinct. The regression suite uses real mouse clicks and touch taps for person selection, visible language switches, word setup, profile saves, relative creation, cancellation and Undo at four widths.

@@ -22,7 +22,8 @@
 .reader-group>h3 { display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:12px; }
 .reader-group>h3>span { color:var(--muted); font-size:12px; font-weight:400; }
 .reader-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:10px; align-items:start; }
-.reader-person { min-width:0; padding:14px; border:1px solid var(--border); border-radius:16px; background:var(--paper); box-shadow:0 2px 5px #213e3505; }
+.reader-person { min-width:0; padding:14px; border:1px solid var(--border); border-radius:16px; background:var(--paper); box-shadow:0 2px 5px #213e3505; cursor:pointer; }
+.reader-evidence { cursor:auto; }
 .reader-person:focus-within { border-color:#789987; box-shadow:0 0 0 2px #214f3e0d; }
 .reader-person h3 { font-size:17px; line-height:1.4; font-weight:650; margin:0; overflow-wrap:anywhere; }
 .reader-identity { display:flex; align-items:center; gap:12px; }

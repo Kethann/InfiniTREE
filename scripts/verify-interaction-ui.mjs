@@ -94,6 +94,37 @@ export async function verifyInteractionUI({evaluate,viewport,pause,capture,send}
     assert(await evaluate(`document.querySelector('[data-reader-person="aries"] .reader-roles').textContent==='Husband'`),'Reader changes language by actual click');
     await click('#relationshipReader [data-relationship-choice="te-Latn"]');
     assert(await evaluate(`document.querySelector('[data-reader-person="aries"] .reader-roles').textContent==='Bhartha (Husband)'`));
+    const navigationSnapshot = await evaluate(`localStorage.getItem('infinitree-garden-v1')`);
+    await click('[data-reader-person="aries"] .reader-role');
+    assert.equal(await evaluate(`document.querySelector('#relationshipReader').dataset.readerFocus`),'aries','Clicking a relationship badge selects its person');
+    assert.equal(await evaluate(`document.querySelector('[data-reader-person="wife"] .reader-roles').textContent`),'Bharya (Wife)');
+    await viewport(390,1000);
+    await click('[data-reader-person="son"] .reader-role',true);
+    assert.equal(await evaluate(`document.querySelector('#relationshipReader').dataset.readerFocus`),'son','Touching a card badge updates the viewpoint');
+    assert.equal(await evaluate(`document.querySelector('[data-reader-person="wife"] .reader-roles').textContent`),'Amma (Mother)');
+    await click('[data-reader-person="wife"] .reader-evidence summary',true);
+    assert.equal(await evaluate(`document.querySelector('#relationshipReader').dataset.readerFocus`),'son','Details do not change viewpoint');
+    await viewport(1440,1000);
+    await click('#gardenButton');
+    const searchFor = async name => {
+      await evaluate(`(()=>{const input=document.querySelector('#searchInput');input.value=${JSON.stringify(name)};input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+      await click('#searchResults [data-action="jump-person"]');
+    };
+    await searchFor('Aries');
+    assert.equal(await evaluate(`document.querySelector('#relationshipReader').dataset.readerFocus`),'aries','Overview search selects the actual person, not the first family member');
+    assert(await evaluate(`!document.querySelector('dialog[open]')`),'Search needs no profile opening to update relations');
+    await click('[data-action="family-view"][data-value="tree"]');
+    const searchScale = await scale();
+    await searchFor('Anu');
+    assert.equal(await evaluate(`document.querySelector('.kinship-focus').dataset.value`),'wife','Diagram search updates the selected person');
+    assert.equal(await labels('aries'),'Bhartha (Husband)');
+    assert.equal(await scale(),searchScale,'Diagram search preserves zoom');
+    await click('[data-mode="grow"]');
+    await click('.person-card[data-value="son"]');
+    assert.equal(await evaluate(`document.querySelector('.kinship-focus').dataset.value`),'son','Add-relatives selection updates relationship labels too');
+    assert.equal(await labels('wife'),'Amma (Mother)');
+    assert(await evaluate(`document.querySelector('[data-mode="grow"]').getAttribute('aria-pressed')==='true' && document.querySelector('[data-action="relative"][data-value="parent:son"]')`),'Updating viewpoint keeps the selected add-relative anchor');
+    assert.equal(await evaluate(`localStorage.getItem('infinitree-garden-v1')`),navigationSnapshot,'Selecting viewpoints does not modify family records');
     console.log('Real mouse/touch: viewpoint, Telugu switches, legacy word setup, explicit marriage, save/add mode recovery, cancellation, Undo and four responsive widths passed.');
   } finally {
     await evaluate(`delete window.sameLanguageCard;RelationshipLanguage.select(${JSON.stringify(language)});localStorage.${original===null ? "removeItem('infinitree-garden-v1')" : "setItem('infinitree-garden-v1',"+JSON.stringify(original)+")"};location.reload()`);await pause(1200);
